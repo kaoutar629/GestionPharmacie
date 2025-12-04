@@ -1,0 +1,30 @@
+# depslib dependency file v1.0
+1764838192 source:c:\users\hp\documents\downloads\projetc\main.c
+	<stdio.h>
+	"Utilisateur.h"
+	"Menu.h"
+	"Client.h"
+
+1764836929 c:\users\hp\documents\downloads\projetc\utilisateur.h
+
+1764835711 c:\users\hp\documents\downloads\projetc\menu.h
+	"Utilisateur.h"
+
+1764837258 c:\users\hp\documents\downloads\projetc\client.h
+
+1764836335 source:c:\users\hp\documents\downloads\projetc\utilisateur.c
+	<stdio.h>
+	<string.h>
+	"Utilisateur.h"
+
+1764837783 source:c:\users\hp\documents\downloads\projetc\menu.c
+	<stdio.h>
+	"Menu.h"
+	"Client.h"
+
+1764838192 source:c:\users\hp\documents\downloads\projetc\client.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"Client.h"
+

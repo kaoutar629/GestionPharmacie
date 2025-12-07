@@ -12,6 +12,7 @@ extern int usersCount;
 
 // Prototype de la fonction login
 int login(User *loggedUser);
-
-
+void ajouterUser();
+void supprimerUser();
+void changePassword();
 #endif // UTILISATEUR_H_INCLUDED

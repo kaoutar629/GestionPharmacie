@@ -1,30 +1,81 @@
 # depslib dependency file v1.0
-1764838192 source:c:\users\hp\documents\downloads\projetc\main.c
+1765060027 source:c:\users\hp\documents\downloads\projetc\main.c
 	<stdio.h>
 	"Utilisateur.h"
 	"Menu.h"
 	"Client.h"
+	"fournisseurs.h"
 
-1764836929 c:\users\hp\documents\downloads\projetc\utilisateur.h
+1764858617 c:\users\hp\documents\downloads\projetc\utilisateur.h
 
 1764835711 c:\users\hp\documents\downloads\projetc\menu.h
 	"Utilisateur.h"
 
 1764837258 c:\users\hp\documents\downloads\projetc\client.h
 
-1764836335 source:c:\users\hp\documents\downloads\projetc\utilisateur.c
+1765058140 source:c:\users\hp\documents\downloads\projetc\utilisateur.c
 	<stdio.h>
 	<string.h>
 	"Utilisateur.h"
 
-1764837783 source:c:\users\hp\documents\downloads\projetc\menu.c
+1765122558 source:c:\users\hp\documents\downloads\projetc\menu.c
 	<stdio.h>
+	<string.h>
 	"Menu.h"
 	"Client.h"
+	"fournisseurs.h"
+	"Utilisateur.h"
+	"medicaments.h"
 
-1764838192 source:c:\users\hp\documents\downloads\projetc\client.c
+1765059475 source:c:\users\hp\documents\downloads\projetc\client.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
+	"Client.h"
+
+1765051209 source:c:\users\hp\downloads\utils.c
+	"utils.h"
+	<ctype.h>
+	<string.h>
+
+1765051182 c:\users\hp\downloads\utils.h
+	<stdio.h>
+
+1765054669 source:c:\users\hp\documents\downloads\projetc\utils.c
+	"utils.h"
+	<ctype.h>
+	<string.h>
+
+1765054669 c:\users\hp\documents\downloads\projetc\utils.h
+	<stdio.h>
+
+1765060063 source:c:\users\hp\documents\downloads\projetc\fournisseur.c
+	<stdlib.h>
+	<string.h>
+	"fournisseurs.h"
+	"utils.h"
+
+1765055852 c:\users\hp\documents\downloads\projetc\fournisseurs.h
+
+1765123992 c:\users\hp\documents\downloads\projetc\medicaments.h
+
+1765123992 source:c:\users\hp\documents\downloads\projetc\medicament.c
+	<stdio.h>
+	<string.h>
+	<stdlib.h>
+	"medicaments.h"
+	"utils.h"
+
+1765118237 source:c:\users\hp\documents\downloads\projetc\vente.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	<time.h>
+	"Vente.h"
+	"Client.h"
+	"medicaments.h"
+	"utils.h"
+
+1765118237 c:\users\hp\documents\downloads\projetc\vente.h
 	"Client.h"
 

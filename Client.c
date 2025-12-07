@@ -4,44 +4,27 @@
 #include "Client.h"
 
 #define MAX 100
-#define FICHIER "clients.txt"
+#define FICHIER "clients.bin"
 
 Client clients[MAX];
 int nbClients = 0;
 
 // Charger les clients depuis fichier
 void chargerClients() {
-    FILE *f = fopen(FICHIER, "r");
+    FILE *f = fopen(FICHIER, "rb");
     if(!f) return;
-
-    while(fscanf(f, "%d;%29[^;];%29[^;];%29[^\n]\n",
-            &clients[nbClients].id,
-            clients[nbClients].nom,
-            clients[nbClients].prenom,
-            clients[nbClients].telephone) == 4)
-    {
-        nbClients++;
-    }
+    nbClients = fread(clients, sizeof(Client), MAX, f);
     fclose(f);
 }
 
 // Sauvegarder les clients dans fichier
 void sauvegarderClients() {
-    FILE *f = fopen(FICHIER, "w");
+    FILE *f = fopen(FICHIER, "wb");
     if(!f) {
         printf("Erreur lors de la sauvegarde.\n");
         return;
     }
-
-    for(int i=0; i<nbClients; i++){
-        fprintf(f, "%d;%s;%s;%s\n",
-            clients[i].id,
-            clients[i].nom,
-            clients[i].prenom,
-            clients[i].telephone
-        );
-    }
-
+    fwrite(clients, sizeof(Client), nbClients, f);
     fclose(f);
 }
 
@@ -97,13 +80,6 @@ void modifierClient(int id) {
         printf("Client introuvable.\n");
         return;
     }
-
-    printf("Nouveau nom : ");
-    scanf("%29s", clients[pos].nom);
-
-    printf("Nouveau prenom : ");
-    scanf("%29s", clients[pos].prenom);
-
     printf("Nouveau telephone : ");
     scanf("%29s", clients[pos].telephone);
 

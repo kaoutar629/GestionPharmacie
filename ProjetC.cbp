@@ -31,9 +31,39 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
+		<Unit filename="Client.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Client.h" />
+		<Unit filename="MEDICAMENT.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Menu.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Menu.h" />
+		<Unit filename="Utilisateur.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Utilisateur.h" />
+		<Unit filename="Utils.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Utils.h" />
+		<Unit filename="clients.txt" />
+		<Unit filename="fournisseur.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="fournisseurs.h" />
 		<Unit filename="main.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="medicaments.h" />
+		<Unit filename="vente.c">
+			<Option compilerVar="CC" />
+			<Option target="Debug" />
+		</Unit>
+		<Unit filename="vente.h" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
 		</Extensions>

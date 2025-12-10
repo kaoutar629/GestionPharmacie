@@ -12,7 +12,10 @@ extern int usersCount;
 
 // Prototype de la fonction login
 int login(User *loggedUser);
+void afficherUsers();
 void ajouterUser();
+void modifierUser();
 void supprimerUser();
-void changePassword();
+void modifierMonCompte(User *user);
+void initDefaultAdmin();
 #endif // UTILISATEUR_H_INCLUDED

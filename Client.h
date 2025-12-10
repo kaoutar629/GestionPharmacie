@@ -16,4 +16,5 @@ void afficherClients();
 int rechercherClient(int id);
 void modifierClient(int id);
 void supprimerClient(int id);
+void gestionClientMenu();
 #endif /* CLIENT_H_INCLUDED */

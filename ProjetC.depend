@@ -1,24 +1,25 @@
 # depslib dependency file v1.0
-1765060027 source:c:\users\hp\documents\downloads\projetc\main.c
+1765380456 source:c:\users\hp\documents\downloads\projetc\main.c
 	<stdio.h>
 	"Utilisateur.h"
 	"Menu.h"
 	"Client.h"
 	"fournisseurs.h"
 
-1764858617 c:\users\hp\documents\downloads\projetc\utilisateur.h
+1765379891 c:\users\hp\documents\downloads\projetc\utilisateur.h
 
 1764835711 c:\users\hp\documents\downloads\projetc\menu.h
 	"Utilisateur.h"
 
-1764837258 c:\users\hp\documents\downloads\projetc\client.h
+1765378047 c:\users\hp\documents\downloads\projetc\client.h
 
-1765058140 source:c:\users\hp\documents\downloads\projetc\utilisateur.c
+1765381094 source:c:\users\hp\documents\downloads\projetc\utilisateur.c
 	<stdio.h>
 	<string.h>
-	"Utilisateur.h"
+	<stdlib.h>
+	"utils.h"
 
-1765122558 source:c:\users\hp\documents\downloads\projetc\menu.c
+1765378943 source:c:\users\hp\documents\downloads\projetc\menu.c
 	<stdio.h>
 	<string.h>
 	"Menu.h"
@@ -26,12 +27,15 @@
 	"fournisseurs.h"
 	"Utilisateur.h"
 	"medicaments.h"
+	"utils.h"
 
-1765059475 source:c:\users\hp\documents\downloads\projetc\client.c
+1765381094 source:c:\users\hp\documents\downloads\projetc\client.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
+	<ctype.h>
 	"Client.h"
+	"utils.h"
 
 1765051209 source:c:\users\hp\downloads\utils.c
 	"utils.h"
@@ -41,7 +45,7 @@
 1765051182 c:\users\hp\downloads\utils.h
 	<stdio.h>
 
-1765054669 source:c:\users\hp\documents\downloads\projetc\utils.c
+1765380979 source:c:\users\hp\documents\downloads\projetc\utils.c
 	"utils.h"
 	<ctype.h>
 	<string.h>
@@ -49,24 +53,26 @@
 1765054669 c:\users\hp\documents\downloads\projetc\utils.h
 	<stdio.h>
 
-1765060063 source:c:\users\hp\documents\downloads\projetc\fournisseur.c
+1765385219 source:c:\users\hp\documents\downloads\projetc\fournisseur.c
+	<stdio.h>
 	<stdlib.h>
 	<string.h>
 	"fournisseurs.h"
 	"utils.h"
 
-1765055852 c:\users\hp\documents\downloads\projetc\fournisseurs.h
+1765378180 c:\users\hp\documents\downloads\projetc\fournisseurs.h
+	"medicaments.h"
 
-1765123992 c:\users\hp\documents\downloads\projetc\medicaments.h
+1765378047 c:\users\hp\documents\downloads\projetc\medicaments.h
 
-1765123992 source:c:\users\hp\documents\downloads\projetc\medicament.c
+1765382175 source:c:\users\hp\documents\downloads\projetc\medicament.c
 	<stdio.h>
 	<string.h>
 	<stdlib.h>
 	"medicaments.h"
 	"utils.h"
 
-1765118237 source:c:\users\hp\documents\downloads\projetc\vente.c
+1765274691 source:c:\users\hp\documents\downloads\projetc\vente.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>

@@ -1,203 +1,351 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "fournisseurs.h"
 #include "utils.h"
 
-Fournisseur fournisseurs[MAX];
+Fournisseur fournisseurs[MAX_FOURNISSEURS];
 int nbFournisseurs = 0;
 
-// ========================= Création =========================
-Fournisseur creerFournisseur() {
+/* Fournisseurs + Médicaments déclarés ailleurs */
+extern Medicament medicaments[MAX_MED];
+extern int nbMedicaments;
+
+/* ================= Sauvegarde ================= */
+void sauvegarderF() {
+    FILE *f = fopen(FICHIER_F, "wb");
+    if (!f) {
+        printf("Erreur ouverture fichier.\n");
+        return;
+    }
+    fwrite(&nbFournisseurs, sizeof(int), 1, f);
+    fwrite(fournisseurs, sizeof(Fournisseur), nbFournisseurs, f);
+    fclose(f);
+    printf("Sauvegarde OK.\n");
+}
+
+/* ================= Chargement ================= */
+void chargerF() {
+    FILE *f = fopen(FICHIER_F, "rb");
+    if (!f) {
+        printf("Aucun fichier fournisseur.\n");
+        return;
+    }
+    fread(&nbFournisseurs, sizeof(int), 1, f);
+    fread(fournisseurs, sizeof(Fournisseur), nbFournisseurs, f);
+    fclose(f);
+    printf("Fournisseurs chargés.\n");
+}
+/* ================= Ajouter================= */
+void AjouterF() {
+    if (nbFournisseurs >= MAX_FOURNISSEURS) {
+        printf("Table pleine.\n");
+        return;
+    }
+
     Fournisseur f;
-    char tmp[100];
 
-    printf("ID du fournisseur: ");
-    lireString(tmp, 10);
-    f.fournisseur_id = atoi(tmp);
+    // ID
+    printf("ID : ");
+    while (scanf("%d", &f.fournisseur_id) != 1) {
+        printf("ID invalide. Reessayez : ");
+        while(getchar() != '\n'); // vider buffer
+    }
+    getchar(); // consommer le \n
 
-    printf("Reference code: "); lireString(f.reference_code, MAX_CHAR);
-    printf("Raison sociale: "); lireString(f.raison_sociale, MAX_CHAR);
-    printf("Nom commercial: "); lireString(f.nom_commercial, MAX_CHAR);
-    printf("Prenom du contact: "); lireString(f.contact_prenom, MAX_CHAR);
-    printf("Nom du contact: "); lireString(f.contact_nom, MAX_CHAR);
-    printf("Poste du contact: "); lireString(f.poste, MAX_CHAR);
+    // Référence code
+    printf("Reference code : ");
+    lireString(f.reference_code, MAX_CHAR);
 
+    // Raison sociale
+    printf("Raison sociale : ");
+    lireString(f.raison_sociale, MAX_CHAR);
+
+    // Contact prénom
+    printf("Contact prenom : ");
+    lireString(f.contact_prenom, MAX_CHAR);
+
+    // Contact nom
+    printf("Contact nom : ");
+    lireString(f.contact_nom, MAX_CHAR);
+
+    // Téléphone
     do {
-        printf("Telephone fixe: "); lireString(f.telephone_fixe, MAX_CHAR);
-        if (!isNumber(f.telephone_fixe)) printf("? Numero invalide!\n");
-        else break;
-    } while(1);
+        printf("Telephone : ");
+        lireString(f.telephone, MAX_CHAR);
+    } while(!numeroValide(f.telephone));
 
+    // Email
     do {
-        printf("Telephone mobile: "); lireString(f.telephone_mobile, MAX_CHAR);
-        if (!isNumber(f.telephone_mobile)) printf("? Numero invalide!\n");
-        else break;
-    } while(1);
+        printf("Email : ");
+        lireString(f.email, MAX_CHAR);
+    } while(!isEmail(f.email));
 
-    do {
-        printf("Email: "); lireString(f.email, MAX_CHAR);
-        if (!isEmail(f.email)) printf("? Email invalide!\n");
-        else break;
-    } while(1);
+    // Les autres champs sans validation
+    printf("Site web : ");
+    lireString(f.site_web, MAX_CHAR);
 
-    printf("Site web: "); lireString(f.site_web, MAX_CHAR);
-    printf("Adresse ligne 1: "); lireString(f.adresse_ligne1, MAX_CHAR);
-    printf("Adresse ligne 2: "); lireString(f.adresse_ligne2, MAX_CHAR);
-    printf("Ville: "); lireString(f.ville, MAX_CHAR);
-    printf("Province code: "); lireString(f.province_code, MAX_CHAR);
-    printf("Code postal: "); lireString(f.code_postal, MAX_CHAR);
-    printf("Pays: "); lireString(f.pays, MAX_CHAR);
-    printf("Num identification fiscale: "); lireString(f.num_identification_fiscale, MAX_CHAR);
-    printf("Num TVA: "); lireString(f.num_tva, MAX_CHAR);
-    printf("Forme juridique: "); lireString(f.forme_juridique, MAX_CHAR);
-    printf("Banque nom: "); lireString(f.banque_nom, MAX_CHAR);
-    printf("RIB: "); lireString(f.banque_rib, MAX_CHAR);
-    printf("IBAN: "); lireString(f.iban, MAX_CHAR);
-    printf("SWIFT/BIC: "); lireString(f.swift_bic, MAX_CHAR);
-    printf("Conditions paiement: "); lireString(f.conditions_paiement, MAX_CHAR);
-    printf("Devise delivrance: "); lireString(f.devise_delivrance, MAX_CHAR);
-    printf("Delai livraison (jours): "); lireString(tmp, 10); f.delai_livraison_jours = atoi(tmp);
-    printf("Moyen transport prefere: "); lireString(f.moyen_transport_prefere, MAX_CHAR);
-    printf("Actif (1=oui, 0=non): "); lireString(tmp, 10); f.actif = atoi(tmp);
-    printf("Date inscription (JJ/MM/AAAA): "); lireString(f.date_inscription, MAX_CHAR);
-    printf("Notes: "); lireString(f.notes, MAX_CHAR);
+    printf("Adresse : ");
+    lireString(f.adresse_ligne, MAX_CHAR);
 
-    return f;
+    printf("Ville : ");
+    lireString(f.ville, MAX_CHAR);
+
+    printf("Province code : ");
+    lireString(f.province_code, MAX_CHAR);
+
+    printf("Code postal : ");
+    lireString(f.code_postal, MAX_CHAR);
+
+    printf("Pays : ");
+    lireString(f.pays, MAX_CHAR);
+
+    printf("Num TVA : ");
+    lireString(f.num_tva, MAX_CHAR);
+
+    printf("Forme juridique : ");
+    lireString(f.forme_juridique, MAX_CHAR);
+
+    printf("Banque nom : ");
+    lireString(f.banque_nom, MAX_CHAR);
+
+    printf("Banque RIB : ");
+    lireString(f.banque_rib, MAX_CHAR);
+
+    printf("IBAN : ");
+    lireString(f.iban, MAX_CHAR);
+
+    printf("Date inscription : ");
+    lireString(f.date_inscription, MAX_CHAR);
+
+    f.nbMedicaments = 0;
+
+    // Ajouter dans le tableau
+    fournisseurs[nbFournisseurs++] = f;
+
+    // Sauvegarder
+    sauvegarderF();
+
+    printf("Fournisseur ajoute avec succes !\n");
 }
 
-// ========================= Affichage =========================
-void afficherFournisseur(Fournisseur f) {
-    printf("\n=== Fournisseur ===\n");
-    printf("ID: %d\nReference: %s\nRaison sociale: %s\nNom commercial: %s\n",
-           f.fournisseur_id, f.reference_code, f.raison_sociale, f.nom_commercial);
-    printf("Contact: %s %s (%s)\nTel fixe: %s, Tel mobile: %s\nEmail: %s\n",
-           f.contact_prenom, f.contact_nom, f.poste, f.telephone_fixe, f.telephone_mobile, f.email);
-    printf("Adresse: %s, %s, %s, %s, %s\nPays: %s\n",
-           f.adresse_ligne1, f.adresse_ligne2, f.ville, f.province_code, f.code_postal, f.pays);
-    printf("Banque: %s, RIB: %s, IBAN: %s, SWIFT: %s\n",
-           f.banque_nom, f.banque_rib, f.iban, f.swift_bic);
-    printf("Paiement: %s, Devise: %s\nDelai livraison: %d jours, Transport: %s\n",
-           f.conditions_paiement, f.devise_delivrance, f.delai_livraison_jours, f.moyen_transport_prefere);
-    printf("Actif: %s, Date inscription: %s\nNotes: %s\n",
-           f.actif ? "Oui" : "Non", f.date_inscription, f.notes);
+
+/* ================= Afficher ================= */
+void afficherF() {
+    if (nbFournisseurs == 0) {
+        printf("\n!!! Aucun fournisseur enregistre !!!\n");
+        return;
+    }
+
+    printf("\n==============================================================\n");
+    printf("                LISTE DES FOURNISSEURS (%d)                   \n", nbFournisseurs);
+    printf("==============================================================\n");
+
+    for (int i = 0; i < nbFournisseurs; i++) {
+        printf("\n------------------- FOURNISSEUR #%d -------------------\n", i + 1);
+        printf("ID : %d\n", fournisseurs[i].fournisseur_id);
+        printf("Reference : %s\n", fournisseurs[i].reference_code);
+        printf("Raison sociale : %s\n", fournisseurs[i].raison_sociale);
+        printf("Contact : %s %s\n", fournisseurs[i].contact_prenom, fournisseurs[i].contact_nom);
+        printf("Telephone : %s\n", fournisseurs[i].telephone);
+        printf("Email : %s\n", fournisseurs[i].email);
+        printf("Site web : %s\n", fournisseurs[i].site_web);
+        printf("Adresse : %s, %s, %s, %s, %s\n",
+               fournisseurs[i].adresse_ligne,
+               fournisseurs[i].ville,
+               fournisseurs[i].province_code,
+               fournisseurs[i].code_postal,
+               fournisseurs[i].pays);
+        printf("Num TVA : %s\n", fournisseurs[i].num_tva);
+        printf("Forme juridique : %s\n", fournisseurs[i].forme_juridique);
+        printf("Banque : %s, RIB : %s, IBAN : %s\n",
+               fournisseurs[i].banque_nom,
+               fournisseurs[i].banque_rib,
+               fournisseurs[i].iban);
+        printf("Date inscription : %s\n", fournisseurs[i].date_inscription);
+        printf("Nombre de medicaments lies : %d\n", fournisseurs[i].nbMedicaments);
+        printf("---------------------------------------------------------\n");
+    }
+
+    printf("\nAppuyez sur Entree pour continuer...");
+    getchar();
 }
 
-// ========================= Modification =========================
-void modifierFournisseur(Fournisseur *f) {
-    char tmp[MAX_CHAR];
-    printf("\n--- Modifier fournisseur ID %d ---\n", f->fournisseur_id);
 
-    printf("Nouveau nom commercial (laisser vide pour garder): ");
-    lireString(tmp, MAX_CHAR);
-    if (strlen(tmp) > 0) strcpy(f->nom_commercial, tmp);
+/* ================= Modifier ================= */
+void modifierF() {
+    int id;
+    printf("ID à modifier : ");
+    scanf("%d", &id);
 
-    printf("Nouveau telephone mobile (laisser vide pour garder): ");
-    lireString(tmp, MAX_CHAR);
-    if (strlen(tmp) > 0 && isNumber(tmp)) strcpy(f->telephone_mobile, tmp);
+    Fournisseur *f = rechercherF_parID(id);
+    if (!f) {
+        printf("Introuvable.\n");
+        return;
+    }
 
-    printf("Nouvel email (laisser vide pour garder): ");
-    lireString(tmp, MAX_CHAR);
-    if (strlen(tmp) > 0 && isEmail(tmp)) strcpy(f->email, tmp);
+    lireString(f->raison_sociale, MAX_CHAR);
+    lireString(f->telephone, MAX_CHAR);
+    lireString(f->email, MAX_CHAR);
 
-    printf("Actif? (1=oui, 0=non, -1 pour garder): ");
-    lireString(tmp, 10);
-    int val = atoi(tmp);
-    if (val == 0 || val == 1) f->actif = val;
-
-    printf("Notes (laisser vide pour garder): ");
-    lireString(tmp, MAX_CHAR);
-    if (strlen(tmp) > 0) strcpy(f->notes, tmp);
+    sauvegarderF();
 }
 
-// ========================= Recherche =========================
-Fournisseur* rechercherFournisseurParID(Fournisseur tab[], int n, int id) {
-    for (int i = 0; i < n; i++)
-        if (tab[i].fournisseur_id == id)
-            return &tab[i];
+/* ================= Recherche ================= */
+Fournisseur* rechercherF_parID(int id) {
+    for (int i = 0; i < nbFournisseurs; i++)
+        if (fournisseurs[i].fournisseur_id == id)
+            return &fournisseurs[i];
     return NULL;
 }
 
-int rechercherIndexFournisseurParNom(Fournisseur tab[], int n, char nom[]) {
-    for (int i = 0; i < n; i++)
-        if (strcmp(tab[i].nom_commercial, nom) == 0)
-            return i;
-    return -1; // non trouvé
-}
+/* ================= Lier Médicaments ================= */
+void lierMedAFournisseur(int fournisseurID, int medicamentID) {
+    Fournisseur *f = rechercherF_parID(fournisseurID);
+    if (!f) {
+        printf("Fournisseur introuvable.\n");
+        return;
+    }
 
-int existeFournisseur(Fournisseur tab[], int n, int id) {
-    for (int i = 0; i < n; i++)
-        if (tab[i].fournisseur_id == id)
-            return 1;
-    return 0;
-}
-// ===== Filtres =====
-void filtrerFournisseursActifs(Fournisseur tab[], int n) {
-    for (int i = 0; i < n; i++)
-        if (tab[i].actif)
-            afficherFournisseur(tab[i]);
-}
+    if (f->nbMedicaments >= MAX_MED_PAR_FOURNISSEUR) {
+        printf("Limite atteinte.\n");
+        return;
+    }
 
-void filtrerFournisseursParRegion(Fournisseur tab[], int n, char region[]) {
-    for (int i = 0; i < n; i++)
-        if (strcmp(tab[i].province_code, region) == 0)
-            afficherFournisseur(tab[i]);
-}
-// ===== Affichage résumé =====
-void afficherFournisseurResume(Fournisseur f) {
-    printf("ID: %d | Nom: %s | Tel: %s | Email: %s | Actif: %s\n",
-           f.fournisseur_id, f.nom_commercial, f.telephone_mobile, f.email,
-           f.actif ? "Oui" : "Non");
-}
-
-// ===== Affichage tous les fournisseurs =====
-void afficherTousLesFournisseurs(Fournisseur tab[], int n) {
-    for (int i = 0; i < n; i++)
-        afficherFournisseur(tab[i]);
-}
-
-// ===== Affichage par pays =====
-void afficherFournisseursParPays(Fournisseur tab[], int n, char pays[]) {
-    for (int i = 0; i < n; i++)
-        if (strcmp(tab[i].pays, pays) == 0)
-            afficherFournisseur(tab[i]);
-}
-// ===== Outils =====
-int chargerFournisseursDepuisFichier(char *nomFichier, Fournisseur tab[]) {
-    FILE *f = fopen(nomFichier, "rb");
-    if (!f) return 0;
-    int n = 0;
-    while (fread(&tab[n], sizeof(Fournisseur), 1, f) == 1) n++;
-    fclose(f);
-    return n;
+    f->medicaments_ids[f->nbMedicaments++] = medicamentID;
+    sauvegarderF();
 }
 
 
-int sauvegarderFournisseursDansFichier(char *nomFichier, Fournisseur tab[], int n) {
-    FILE *f = fopen(nomFichier, "wb");
-    if (!f) return 0;
-    fwrite(tab, sizeof(Fournisseur), n, f);
-    fclose(f);
-    return 1;
+ void gestionFournisseurMenu() {
+    int fChoice;
+    do {
+        printf("\n--- Gestion Fournisseurs ---\n");
+        printf("1. Ajouter Fournisseur\n");
+        printf("2. Afficher Fournisseurs\n");
+        printf("3. Modifier Fournisseur\n");
+        printf("4. Supprimer Fournisseur\n");
+        printf("5. Rechercher Fournisseur par ID\n");
+        printf("6. Retour\n");
+        printf("Choix: ");
+        scanf("%d", &fChoice);
+        getchar(); // consommer le \n
+
+        switch(fChoice) {
+            case 1: // Ajout
+                 AjouterF();
+                sauvegarderF();
+                printf("\nFournisseur ajoute avec succes.\n");
+                break;
+
+            case 2: // Affichage
+                afficherF();
+
+                break;
+
+            case 3: { // Modification
+                int id;
+                printf("ID du fournisseur à modifier: ");
+                scanf("%d", &id);
+                getchar();
+
+                Fournisseur *f = rechercherF_parID(id);
+                if (f) {
+                    printf("Nouveau nom (actuel : %s) : ", f->raison_sociale);
+                    lireString(f->raison_sociale, MAX_CHAR);
+
+                    printf("Nouveau prenom contact (actuel : %s) : ", f->contact_prenom);
+                    lireString(f->contact_prenom, MAX_CHAR);
+
+                    printf("Nouveau nom contact (actuel : %s) : ", f->contact_nom);
+                    lireString(f->contact_nom, MAX_CHAR);
+
+                    printf("Nouveau telephone (actuel : %s) : ", f->telephone);
+                    do {
+                        lireString(f->telephone, MAX_CHAR);
+                    } while(!numeroValide(f->telephone));
+
+                    printf("Nouvel email (actuel : %s) : ", f->email);
+                    do {
+                        lireString(f->email, MAX_CHAR);
+                    } while(!isEmail(f->email));
+
+                    sauvegarderF();
+                    printf("\nFournisseur modifie avec succes.\n");
+                } else {
+                    printf("\nFournisseur non trouvé.\n");
+                }
+                break;
+            }
+
+            case 4: { // Suppression
+                int id;
+                printf("ID du fournisseur à supprimer: ");
+                scanf("%d", &id);
+                getchar();
+
+                Fournisseur *f = rechercherF_parID(id);
+                if (f) {
+                    int pos = f - fournisseurs;
+                    for (int i = pos; i < nbFournisseurs - 1; i++)
+                        fournisseurs[i] = fournisseurs[i + 1];
+                    nbFournisseurs--;
+                    sauvegarderF();
+                    printf("\nFournisseur supprime avec succes.\n");
+                } else {
+                    printf("\nFournisseur non trouve.\n");
+                }
+                break;
+            }
+
+            case 5: { // Recherche par ID
+                int id;
+                printf("ID du fournisseur à rechercher: ");
+                scanf("%d", &id);
+                getchar();
+
+                Fournisseur *f = rechercherF_parID(id);
+                if (f) {
+                    printf("\n--- Fournisseur trouve ---\n");
+                    printf("ID : %d\n", f->fournisseur_id);
+                    printf("Reference : %s\n", f->reference_code);
+                    printf("Raison sociale : %s\n", f->raison_sociale);
+                    printf("Contact : %s %s\n", f->contact_prenom, f->contact_nom);
+                    printf("Telephone : %s\n", f->telephone);
+                    printf("Email : %s\n", f->email);
+                    printf("Site web : %s\n", f->site_web);
+                    printf("Adresse : %s, %s, %s, %s, %s\n",
+                           f->adresse_ligne,
+                           f->ville,
+                           f->province_code,
+                           f->code_postal,
+                           f->pays);
+                    printf("Num TVA : %s\n", f->num_tva);
+                    printf("Forme juridique : %s\n", f->forme_juridique);
+                    printf("Banque : %s, RIB : %s, IBAN : %s\n",
+                           f->banque_nom,
+                           f->banque_rib,
+                           f->iban);
+                    printf("Date inscription : %s\n", f->date_inscription);
+                    printf("Nombre de medicaments lies : %d\n", f->nbMedicaments);
+                    printf("-------------------------------\n");
+                    printf("\nAppuyez sur Entree pour continuer...");
+                    getchar();
+                } else {
+                    printf("\nFournisseur non trouve.\n");
+                }
+                break;
+            }
+
+            case 6:
+                printf("Retour au menu precedent.\n");
+                break;
+
+            default:
+                printf("Choix invalide !\n");
+        }
+
+    } while(fChoice != 6);
 }
 
-int compterFournisseursActifs(Fournisseur tab[], int n) {
-    int count = 0;
-    for (int i = 0; i < n; i++)
-        if (tab[i].actif) count++;
-    return count;
-}
-// ===== Statistiques =====
-double tauxFournisseursActifs(Fournisseur tab[], int n) {
-    int actifs = compterFournisseursActifs(tab, n);
-    return n > 0 ? (double)actifs / n * 100.0 : 0.0;
-}
-
-int fournisseurPlusRapide(Fournisseur tab[], int n) {
-    if (n == 0) return -1;
-    int index = 0;
-    for (int i = 1; i < n; i++)
-        if (tab[i].delai_livraison_jours < tab[index].delai_livraison_jours)
-            index = i;
-    return index;
-}
 

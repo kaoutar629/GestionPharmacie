@@ -3,6 +3,7 @@
 
 #define MAX_CHAR 100
 #define MAX_MED 100
+
 typedef struct {
     int medicament_id;
     char code_barre[MAX_CHAR];
@@ -23,28 +24,30 @@ typedef struct {
     float prix_achat;
     float prix_vente;
     char mode_administration[MAX_CHAR];
-    char ordonnance_obligatoire[MAX_CHAR];  // oui/non
+    char ordonnance_obligatoire[MAX_CHAR];
 } Medicament;
 
-/* ======== Prototypes des fonctions ======== */
-/* ===== Outils fichiers ===== */
+/* Variables globales déclarées dans medicaments.c */
+extern Medicament medicaments[MAX_MED];
+extern int nbMedicaments;
+
+/* Fonctions */
 void chargerMed();
 void sauvegarderMed();
-/* ===== Fonctions usuelles ===== */
 int estExiste(int id);
 void ajouterMed();
-void afficherMed() ;
+void afficherMed();
 void modifierMed();
 void vendreMedicament();
-/* ===== Recherche===== */
 Medicament* chercherMedParId(int id);
 void chercherMedParNom(char *nom_commercial);
 void rechercherMedParPrefixe(char *prefix);
 void chercherMedParCat(char *cat);
-/* ===== Statistiques ===== */
-int nombreMedicaments() ;
+int nombreMedicaments();
 int nombreMedParCat(char *cat);
 float PrixMoyenAchat();
-Medicament MedPlusCher() ;
-Medicament MedMoinsCher() ;
+Medicament MedPlusCher();
+Medicament MedMoinsCher();
+void gestionMedicamentsMenu();
+
 #endif

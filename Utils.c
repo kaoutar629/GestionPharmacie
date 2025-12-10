@@ -22,10 +22,18 @@ void nettoyerString(char *str) {
 // ---------------------------------------------
 // Lire une string en sécurité
 // ---------------------------------------------
+// Exemple pour lire une string et enlever le '\n'
 void lireString(char *str, int taille) {
-    fgets(str, taille, stdin);
-    nettoyerString(str);
+    if (fgets(str, taille, stdin) != NULL) {
+        size_t len = strlen(str);
+        if(len > 0 && str[len-1] == '\n') str[len-1] = '\0';
+    }
 }
+
+
+
+
+
 
 // ---------------------------------------------
 // Vérifier si une string contient uniquement des chiffres

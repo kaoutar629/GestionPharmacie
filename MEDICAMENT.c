@@ -1,4 +1,4 @@
-#include <stdio.h>
+	#include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 #include "medicaments.h"
@@ -60,7 +60,8 @@ void ajouterMed() {
 
     printf("\n=== AJOUT D'UN NOUVEAU MEDICAMENT ===\n");
     printf("ID du medicament: "); scanf("%d", &id);
-
+getchar();
+    nouveauMed.medicament_id = id;
     int idx = estExiste(id);
 
     // s'il existe on incremente la qtte dans le stock
@@ -127,6 +128,7 @@ void afficherMed() {
         printf("\n");
         printf("===================== MEDICAMENT #%d =====================\n", i+1);
         printf("ID: %d\n", med[i].medicament_id);
+
         printf("Code barre: %s\n", med[i].code_barre);
         printf("Nom commercial: %s\n", med[i].nom_commercial);
         printf("Nom scientifique: %s\n", med[i].nom_scientifique);
@@ -353,4 +355,67 @@ Medicament MedMoinsCher() {
         if (med[i].prix_achat < minMed.prix_achat) minMed = med[i];
     return minMed;
 }
+
+
+void gestionMedicamentsMenu() {
+    int medChoice;
+    do {
+        printf("\n--- Gestion Medicaments ---\n");
+        printf("1. Afficher tous les medicaments\n");
+        printf("2. Ajouter un medicament\n");
+        printf("3. Modifier un medicament\n");
+        printf("4. Vendre un medicament\n");
+        printf("5. Rechercher un medicament par ID\n");
+        printf("6. Rechercher un medicament par nom\n");
+        printf("7. Retour\n");
+        printf("Choix: ");
+        scanf("%d", &medChoice);
+        getchar();  // pour consommer le \n après scanf
+
+        switch(medChoice) {
+            case 1:
+                afficherMed();
+                break;
+            case 2:
+                ajouterMed();
+                break;
+            case 3: {
+                int id;
+                modifierMed(id);
+                break;
+            }
+            case 4: {
+                int id, quantite;
+                vendreMedicament(id, quantite);
+                break;
+            }
+            case 5: {
+                int id;
+                Medicament *m = chercherMedParId(id);
+                if(m) {
+                    // Vous pouvez créer une fonction pour afficher un seul médicament
+                    afficherMed(*m);
+                } else {
+                    printf("Medicament non trouve.\n");
+                }
+                break;
+            }
+            case 6: {
+                char nom[MAX_CHAR];
+                printf("Nom commercial du médicament: ");
+                fgets(nom, MAX_CHAR, stdin);
+                nom[strcspn(nom, "\n")] = 0; // enlever le \n
+                chercherMedParNom(nom);
+                break;
+            }
+            case 7:
+                break;
+            default:
+                printf("Choix invalide !\n");
+        }
+
+    } while(medChoice != 7);
+}
+
+
 

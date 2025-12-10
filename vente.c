@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-
 #include "Vente.h"
 #include "Client.h"
 #include "medicaments.h"

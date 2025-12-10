@@ -14,7 +14,7 @@ extern int usersCount;
 int login(User *loggedUser);
 void afficherUsers();
 void ajouterUser();
-void modifierUser();
+void afficherUsers();
 void supprimerUser();
 void modifierMonCompte(User *user);
 void initDefaultAdmin();

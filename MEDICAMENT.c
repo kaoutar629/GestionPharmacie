@@ -11,6 +11,7 @@
 Medicament med[MAX_MED];
 int nbMed = 0;
 
+
 //------------------GESTION FICHIER------------------
 // Charger les medicaments depuis le fichier
 void chargerMed() {

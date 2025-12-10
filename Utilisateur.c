@@ -141,37 +141,10 @@ void supprimerUser() {
     pauseConsole();
 }
 
-void modifierUser() {
-    char username[30];
-    printf("Nom d'utilisateur à modifier : ");
-    lireString(username, sizeof(username));
 
-    int found = 0;
-    for(int i = 0; i < usersCount; i++) {
-        if(strcmp(users[i].username, username) == 0) {
-            found = 1;
-            printf("\n--- Modification de l'utilisateur %s ---\n", users[i].username);
-            printf("Nouveau mot de passe : ");
-            lireString(users[i].password, sizeof(users[i].password));
 
-            char tmp[10];
-            do {
-                printf("Nouveau role (1=Admin, 0=User) : ");
-                lireString(tmp, sizeof(tmp));
-            } while (!isNumber(tmp) || (atoi(tmp) != 0 && atoi(tmp) != 1));
-            users[i].role = atoi(tmp);
 
-            saveUsersToFile();
-            printf("Utilisateur modifié avec succès !\n");
-            break;
-        }
-    }
 
-    if(!found) {
-        printf("Utilisateur non trouvé.\n");
-    }
-    pauseConsole();
-}
 
 //------------------MODIFIER SON COMPTE------------------
 void modifierMonCompte(User *user) {
@@ -230,8 +203,8 @@ void gestionUserMenu() {
     do {
         printf("\n--- Gestion Utilisateurs ---\n");
         printf("1. Ajouter Utilisateur\n");
-        printf("2. Supprimer Utilisateur\n");
-        printf("3. Modifier Utilisateur\n");
+        printf("2. Afficher Utilisateurs\n");
+        printf("3. Supprimer Utilisateur\n");
         printf("4. Modifier Mon Compte\n");
         printf("5. Retour\n");
         printf("Choix: ");
@@ -240,8 +213,8 @@ void gestionUserMenu() {
 
         switch(userChoice) {
             case 1: ajouterUser(); break;
-            case 2: supprimerUser(); break;
-            case 3: modifierUser(); break;
+            case 2: afficherUsers(); break;
+            case 3: supprimerUser(); break;
             case 4: modifierMonCompte(&loggedUser); break;
             case 5: break;
             default: printf("Choix invalide !\n");

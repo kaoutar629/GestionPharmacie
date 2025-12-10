@@ -9,13 +9,14 @@
 
 #define MAX_VENTES 1000
 
-// Tableau global des ventes (en mémoire uniquement)
+// Tableau global des ventes (en mÃ©moire uniquement)
 static Vente ventes[MAX_VENTES];
 static int nbVentes = 0;
 
-// Données externes
+// DonnÃ©es externes
 extern Client clients[];
 extern int nbClients;
+
 
 extern Medicament med[];
 extern int nbMed;
@@ -35,20 +36,7 @@ static int trouverIndiceVenteParId(int id) {
 /* ----------------------------------------------------
    DATE / HEURE
    ---------------------------------------------------- */
-void obtenirDateActuelle(char *date, char *heure) {
-    time_t t = time(NULL);
-    struct tm *tmInfo = localtime(&t);
 
-    sprintf(date, "%02d/%02d/%04d",
-            tmInfo->tm_mday,
-            tmInfo->tm_mon + 1,
-            tmInfo->tm_year + 1900);
-
-    sprintf(heure, "%02d:%02d:%02d",
-            tmInfo->tm_hour,
-            tmInfo->tm_min,
-            tmInfo->tm_sec);
-}
 
 /* ----------------------------------------------------
    MENU VENTES
@@ -189,17 +177,18 @@ Vente effectuerNouvelleVente() {
         scanf("%d", &l.idMedicament);
         clearBuffer();
 
-        char idStr[20];
-        sprintf(idStr, "%d", l.idMedicament);
-        Medicament *m = chercherMedParId(idStr);
+        // Utiliser la fonction estExiste pour vÃ©rifier l'existence
+        int idx = estExiste(l.idMedicament);
 
-        if (!m) {
+        if (idx == -1) {
             printf("Medicament introuvable.\n");
             printf("Continuer ? (o/n) : ");
             scanf(" %c", &continuer);
             clearBuffer();
             continue;
         }
+
+        Medicament *m = &med[idx];
 
         printf("Medicament : %s\n", m->nom_commercial);
         printf("Stock disponible : %d\n", m->stock_actuel);
@@ -219,7 +208,7 @@ Vente effectuerNouvelleVente() {
             continue;
         }
 
-        // Mettre à jour le stock
+        // Mettre Ã  jour le stock
         m->stock_actuel -= l.quantite;
         sauvegarderMed();
 
@@ -269,11 +258,9 @@ Vente effectuerNouvelleVente() {
 
             // Restaurer les stocks
             for (int i = 0; i < v.nbLignes; i++) {
-                char idStr[20];
-                sprintf(idStr, "%d", v.lignes[i].idMedicament);
-                Medicament *m = chercherMedParId(idStr);
-                if (m) {
-                    m->stock_actuel += v.lignes[i].quantite;
+                int idx = estExiste(v.lignes[i].idMedicament);
+                if (idx != -1) {
+                    med[idx].stock_actuel += v.lignes[i].quantite;
                 }
             }
             sauvegarderMed();
@@ -303,11 +290,9 @@ Vente effectuerNouvelleVente() {
 
         // Restaurer les stocks
         for (int i = 0; i < v.nbLignes; i++) {
-            char idStr[20];
-            sprintf(idStr, "%d", v.lignes[i].idMedicament);
-            Medicament *m = chercherMedParId(idStr);
-            if (m) {
-                m->stock_actuel += v.lignes[i].quantite;
+            int idx = estExiste(v.lignes[i].idMedicament);
+            if (idx != -1) {
+                med[idx].stock_actuel += v.lignes[i].quantite;
             }
         }
         sauvegarderMed();
@@ -317,7 +302,7 @@ Vente effectuerNouvelleVente() {
         return vide;
     }
 
-    // Afficher le reçu
+    // Afficher le reÃ§u
     afficherRecu(&v);
 
     return v;
@@ -341,13 +326,11 @@ void afficherRecu(Vente *v) {
     printf("-----------------------------------------------\n");
 
     for (int i = 0; i < v->nbLignes; i++) {
-        char idStr[20];
-        sprintf(idStr, "%d", v->lignes[i].idMedicament);
-        Medicament *m = chercherMedParId(idStr);
+        int idx = estExiste(v->lignes[i].idMedicament);
 
         char nomAffiche[26];
-        if (m) {
-            strncpy(nomAffiche, m->nom_commercial, 25);
+        if (idx != -1) {
+            strncpy(nomAffiche, med[idx].nom_commercial, 25);
             nomAffiche[25] = '\0';
         } else {
             strcpy(nomAffiche, "Inconnu");
@@ -626,7 +609,7 @@ void supprimerVente() {
     clearBuffer();
 
     if (confirm == 'o' || confirm == 'O') {
-        // Décaler toutes les ventes suivantes
+        // DÃ©caler toutes les ventes suivantes
         for (int i = pos; i < nbVentes - 1; i++)
             ventes[i] = ventes[i + 1];
 
@@ -637,4 +620,16 @@ void supprimerVente() {
     }
 
     pauseConsole();
+}
+#include "Vente.h"
+
+extern Vente ventes[];       // ton tableau global
+extern int nbVentes;         // compteur global
+
+Vente* rechercherVente_parID(int id) {
+    for (int i = 0; i < nbVentes; i++) {
+        if (ventes[i].id == id)
+            return &ventes[i];
+    }
+    return NULL;
 }

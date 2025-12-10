@@ -7,6 +7,7 @@
 #include "Utilisateur.h"
 #include "medicaments.h"
 #include "utils.h"
+#include "facture.h"
 #define MAX 100
 #define MAX_FOURNISSEURS 100
 /* ===== Variables externes ===== */
@@ -54,8 +55,10 @@ void simpleUserMenu() {
         printf("2. Gestion Fournisseurs\n");
         printf("3. Gestion Medicaments\n");
         printf("4. Gestion des Ventes\n");
+
         printf("5. Modifier Mon Compte\n");
-        printf("6. Logout\n");
+         printf("6. FACTURE\n");
+        printf("7. Logout\n");
         printf("Choix: ");
         scanf("%d", &choice); getchar();
 
@@ -65,8 +68,9 @@ void simpleUserMenu() {
             case 3: gestionMedicamentsMenu(); break;
             case 4: menuVentes(); break;
             case 5: modifierMonCompte(&loggedUser); break;
-            case 6: printf("Deconnexion...\n"); break;
+            case 6: menuFactures(); break;
+            case 7: printf("Deconnexion...\n"); break;
             default: printf("Choix invalide !\n");
         }
-    } while(choice != 6);
+    } while(choice != 7);
 }

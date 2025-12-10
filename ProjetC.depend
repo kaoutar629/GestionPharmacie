@@ -6,20 +6,20 @@
 	"Client.h"
 	"fournisseurs.h"
 
-1765379891 c:\users\hp\documents\downloads\projetc\utilisateur.h
+1765389773 c:\users\hp\documents\downloads\projetc\utilisateur.h
 
 1764835711 c:\users\hp\documents\downloads\projetc\menu.h
 	"Utilisateur.h"
 
 1765378047 c:\users\hp\documents\downloads\projetc\client.h
 
-1765381094 source:c:\users\hp\documents\downloads\projetc\utilisateur.c
+1765389987 source:c:\users\hp\documents\downloads\projetc\utilisateur.c
 	<stdio.h>
 	<string.h>
 	<stdlib.h>
 	"utils.h"
 
-1765378943 source:c:\users\hp\documents\downloads\projetc\menu.c
+1765391480 source:c:\users\hp\documents\downloads\projetc\menu.c
 	<stdio.h>
 	<string.h>
 	"Menu.h"
@@ -28,6 +28,7 @@
 	"Utilisateur.h"
 	"medicaments.h"
 	"utils.h"
+	"facture.h"
 
 1765381094 source:c:\users\hp\documents\downloads\projetc\client.c
 	<stdio.h>
@@ -45,13 +46,14 @@
 1765051182 c:\users\hp\downloads\utils.h
 	<stdio.h>
 
-1765380979 source:c:\users\hp\documents\downloads\projetc\utils.c
+1765393790 source:c:\users\hp\documents\downloads\projetc\utils.c
 	"utils.h"
+	<stdio.h>
 	<ctype.h>
 	<string.h>
+	<time.h>
 
-1765054669 c:\users\hp\documents\downloads\projetc\utils.h
-	<stdio.h>
+1765393731 c:\users\hp\documents\downloads\projetc\utils.h
 
 1765385219 source:c:\users\hp\documents\downloads\projetc\fournisseur.c
 	<stdio.h>
@@ -65,14 +67,14 @@
 
 1765378047 c:\users\hp\documents\downloads\projetc\medicaments.h
 
-1765382175 source:c:\users\hp\documents\downloads\projetc\medicament.c
+1765392745 source:c:\users\hp\documents\downloads\projetc\medicament.c
 	<stdio.h>
 	<string.h>
 	<stdlib.h>
 	"medicaments.h"
 	"utils.h"
 
-1765274691 source:c:\users\hp\documents\downloads\projetc\vente.c
+1765393607 source:c:\users\hp\documents\downloads\projetc\vente.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
@@ -81,7 +83,20 @@
 	"Client.h"
 	"medicaments.h"
 	"utils.h"
+	"Vente.h"
 
-1765118237 c:\users\hp\documents\downloads\projetc\vente.h
+1765393331 c:\users\hp\documents\downloads\projetc\vente.h
 	"Client.h"
+
+1765392846 c:\users\hp\documents\downloads\projetc\facture.h
+
+1765393607 source:c:\users\hp\documents\downloads\projetc\facture.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	<time.h>
+	"facture.h"
+	"fournisseurs.h"
+	"Vente.h"
+	"utils.h"
 

@@ -5,20 +5,19 @@
 
 #define MAX_LIGNES_VENTE 20
 
-// Une ligne de vente : référence seulement l'ID du médicament
+// Structure LigneVente et Vente (inchangée)
 typedef struct {
-    int   idMedicament;   // correspond à Medicament.medicament_id
+    int   idMedicament;
     int   quantite;
-    float prixUnitaire;   // prix au moment de la vente
-    float sousTotal;      // prixUnitaire * quantite
+    float prixUnitaire;
+    float sousTotal;
 } LigneVente;
 
-// Structure principale d'une vente
 typedef struct {
     int   id;
     Client client;
-    char  date[11];       // "JJ/MM/AAAA"
-    char  heure[9];       // "HH:MM:SS"
+    char  date[11];
+    char  heure[9];
 
     LigneVente lignes[MAX_LIGNES_VENTE];
     int   nbLignes;
@@ -41,5 +40,6 @@ void statistiquesVentes();
 void modifierVente();
 void supprimerVente();
 void obtenirDateActuelle(char *date, char *heure);
+Vente* rechercherVente_parID(int id);
 
-#endif
+#endif // VENTE_H

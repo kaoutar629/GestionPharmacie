@@ -51,6 +51,13 @@
 		</Unit>
 		<Unit filename="Utils.h" />
 		<Unit filename="clients.txt" />
+		<Unit filename="facture.c">
+			<Option compilerVar="CC" />
+			<Option target="Debug" />
+		</Unit>
+		<Unit filename="facture.h">
+			<Option target="Debug" />
+		</Unit>
 		<Unit filename="fournisseur.c">
 			<Option compilerVar="CC" />
 		</Unit>
